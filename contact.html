@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Village Noël Valence</title>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <img
+          src="images-valence/village-valence.png" class="logo"
+          alt="Village Noël Valence"/>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="marchedenoel.html">Marché de Noël</a></li>
+            <li class="has-submenu">
+              <a href="animations.html">Animations</a>
+              <ul class="submenu">
+                <li><a href="programme-complet.html" class="prog">Programme complet des animations</a></li>
+                <li><a href="grande-roue.html" class="prog1">La Grande Roue</a></li>
+              </ul>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="menu-toggle">☰</button> <!-- pour le menu mobile -->
+
+      </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <section class="nous-trouver">
+            
+            <div>
+            <p class="blanc">Le village de Noël se situe sur les boulevards de Valence</p>
+            <p class="noir">Spectacles gratuits, non réservables (hors visites guidées)</p>
+            <p class="bleu">Programme donné à titre indicatif, n'hésitez pas à nous consulter par téléphone avant votre venue !</p>
+            </div>
+
+            <div>
+            <h2>Nous trouver</h2>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d11969.838200045004!2d4.883905222585918!3d44.93338593296855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1smarch%C3%A9%20de%20no%C3%ABl%20valence%202025!5e0!3m2!1sfr!2sfr!4v1766145698669!5m2!1sfr!2sfr"
+              width="300" height="250" style="border:0;"
+              allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            </div>
+
+        </section>
+
+        <section class="formulaire-contact">
+            <h2>Demande d'informations</h2>
+
+            <form class="contact-form" action="#" method="post">
+            
+            <div class="row">
+                <input type="text" name="name" placeholder="Nom *" required>
+                <input type="tel" name="phone" placeholder="Téléphone *" required>
+            </div>
+
+                <input type="email" name="email" placeholder="Email *" required>
+                <textarea id="message" rows="5" placeholder="Message" required></textarea>
+    
+            <div class="submit-link">
+                <button type="submit">Envoyer</button>
+            </div>
+
+            </form>
+        </section>
+        
+        <section class="chalets-complets">
+
+                <p class="chalets">Nos chalets sont complet pour cette année, mais vous voulez exposer sur le marché de Noël 2026 ? N'hésitez pas à nous contacter !</p>
+                <p class="equipe">Contactez l'équipe du Village de Noël :</p>
+                <ul>
+                    <li>Email : <a href="mailto:k.marinier@valenceromanstourisme.com">k.marinier@valenceromanstourisme.com</a></li>
+                    <li>Téléphone : 04 75 44 90 40</li>
+                </ul>
+
+        </section>
+
+    </main>
+
+
+     <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="horaires">
+          <h3>Horaires</h3>
+          <ul>
+            <li>Le vendredi 28 novembre de 18h à 21h</li>
+            <li>Du dimanche au jeudi de 11 h à 19 h</li>
+            <li>Vendredi et samedi de 11 h à 21 h</li>
+            <li>Le mercredidi 24 décembre de 11 h à 17 h</li>
+            <li>Le dimanche 25 décembre de 11 h à 17 h</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Valence Romans Tourisme</h4>
+          <address>
+            11 boulevard Bancel<br />
+            26000 Valence, France<br />
+            Tel : 04 75 44 90 40<br />
+            <a href="mailto:infovalence@valenceromanstourisme.com">infovalence@valenceromanstourisme.com</a>
+          </address>
+        </div>
+
+        <div class="reseaux">
+          <div>
+            <h4>Suivez-nous :</h4>
+            <div class="socials">
+              <a href="#" aria-label="Facebook">
+                <span class="fa-brands fa-facebook-f" aria-hidden="true"></span>
+              </a>
+
+              <a href="#" aria-label="Instagram">
+                <span class="fa-brands fa-instagram" aria-hidden="true"></span>
+              </a>
+
+              <a href="#" aria-label="X (Twitter)">
+                <span class="fa-brands fa-x-twitter" aria-hidden="true"></span>
+              </a>
+
+              <a href="#" aria-label="LinkedIn">
+                <span class="fa-brands fa-linkedin-in" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p>© Village Noël Valence — Tous droits réservés</p>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+</body>
+</html>

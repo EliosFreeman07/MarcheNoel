@@ -1,0 +1,94 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    list-style: none;
+}
+
+body {
+    text-align: center;
+    margin: 0;
+    color: white;
+    min-height: 200vh;
+}
+
+.box {
+    border: 6px solid white;
+    transition: 0.25s ease;
+    background: black;
+    padding: 10px;
+}
+
+p {
+    visibility: hidden;
+    width: 240px;
+    margin: 10px auto 0;
+    opacity: 0;
+    transition: .6s ease;
+    transform: translateX(-200px);
+}
+
+/* Classes crées pour JAVASCRIPT */
+/* Mouse clic */
+
+.question-clicked {
+    background: blue;
+    border-radius: 30px;
+    border: 6px dashed red;
+}
+
+.bouton1 {
+    background: green;
+    color: white;
+}
+
+.bouton2 {
+    background: red;
+    color: white;
+}
+
+.show-response {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Mouse move */
+
+.mousemove {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: solid 2px rgb(195, 16, 16);
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: 0.1s ease;
+    z-index: -1;
+    /* Pour que le cercle soit derrière les autres éléments,
+                sinon impossible de cliquer sur les boutons */
+}
+
+.mousemoveenter {
+    background: rgba(31, 159, 84, 0.6);
+}
+
+.mousemoveleave {
+    background: rgba(208, 81, 121, 0.6);
+}
+
+/* Scroll */
+
+nav {
+    background-color: blue;
+    position: fixed;
+    top: -50px; /*fixe la barre tout en haut*/
+    width: 100%;
+    height: 50px;
+    transition: 1s ease;
+}
+
+ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}

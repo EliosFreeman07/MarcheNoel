@@ -1,0 +1,267 @@
+/* Reset simple */
+* {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+html,
+body {
+  height: 100%;
+  max-width: 100%;
+}
+
+/* Header */
+.site-header {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #06243a;
+  color: #fff;
+  min-height: 6rem;
+  padding-left: 20rem;
+  z-index: 1000;
+}
+
+.logo {
+  position: absolute;
+  top: 2px;
+  left: 15rem;
+  border-radius: 50%;
+  width: 280px;
+  height: 190px;
+}
+
+.main-nav > ul {
+  list-style: none;
+  display: flex;
+  margin-right: 8rem;
+  align-items: center;
+  gap: 4rem;
+}
+
+.main-nav a {
+  color: #dfeff6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.main-nav{
+    padding-top: 2rem;
+}
+
+/* Sous-menu caché par défaut */
+.submenu {
+  display: none;
+  position: absolute;
+  background-color: #06243a;
+  color: white;
+  min-width: 180px;
+  left: 50%;                         /*inset-inline-start: 50%; => meilleure solution que left*/
+  transform: translateX(-50%);      /*transform: translateX(-50%);*/
+}
+
+.has-submenu {
+  position: relative;
+  display: inline-block;
+}
+
+/* Affichage au survol */
+.has-submenu:hover .submenu {
+  display: block;
+}
+
+.submenu li {
+  margin-top: 20px;
+  padding: 0 8px;
+}
+
+.prog {
+  padding-top: 10px;
+}
+
+.prog1 {
+  padding-bottom: 10px;
+}
+
+.submenu li a {
+  white-space: nowrap; /* empeche le retour a la ligne */
+  display: block;
+}
+
+/* Menu hamburger caché par défaut */
+.menu-toggle {
+  display: none; /* caché par défaut */
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+
+/* MAIN */
+/* 1ère section */
+.bienvenue {
+  position: relative;
+  overflow: hidden; /* permet à cette section (.bienvenue) de passer au-dessus de l'image,
+                      les autres sections suivent */
+}
+
+.bienvenue img {
+  width: 100%; 
+  max-width: 100%;
+  height: 600px;
+}
+
+.bienvenue h2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Dancing Script", cursive;
+  color: white;
+  font-size:5rem;
+  width: 80%;
+  max-width: 100%;
+}
+
+/* 2ème section */
+.flex1 {
+    display: flex;
+    background-color: #acaaa7;
+    padding: 2rem 0;
+}
+
+.text11, .text12, .text13 {
+    text-align: left;
+    font-size: 1.1rem;
+    line-height: 1.5rem;
+}
+
+.text11 {
+    margin-left: 10rem;
+    margin-right: 3rem;
+    white-space: nowrap;
+    line-height: 2rem;
+}
+
+.text12, .text13 {
+    margin-right: 10rem;
+    margin-left: 3rem;
+}
+
+/* 3ème section */
+.img-pro {
+    margin: 2rem;
+}
+
+/* 4ème section */
+.text2 {
+    background-color: #acaaa7;
+    padding: 2rem 10rem;
+}
+
+.text2 a {
+    color: black;
+}
+
+.text21 {
+    font-size: 2.3rem;
+}
+
+.text22 {
+    line-height: 1.6rem;
+    padding-top: 1.5rem;
+}
+
+/* 5ème section */
+.text315 {
+    margin-top: 0.6rem;
+}
+
+.text3t1 {
+  font-size: 2rem;
+  background-color: rgb(128, 188, 188);
+  padding: 0 1rem;
+  display: inline;
+  align-items: center;  /* ajuste le background au le texte */
+}
+.flex3t2 {margin-bottom: 4rem;}
+
+.attention {
+    margin-top: 1rem;
+}
+
+.flex31, .flex32, .flex33, .flex34, .flex35, .flex36, .flex37 {  
+  display: flex;
+  margin: 3rem 10rem;
+  gap: 7rem;
+}
+.text31, .text32, .text33, .text34, .text35, .text36, .text37 {  
+  padding-top: 3rem;
+}
+.text311, .text321, .text331, .text341, .text351, .text361, .text371 {  
+  font-size: 2rem;
+  background-color: rgb(128, 188, 188);
+  padding: 0 1rem;
+}
+.text312, .text322, .text332, .text342, .text352, .text362, .text372 {  
+  font-size: 2rem;
+  color: #a4752f;
+  margin-top: 1rem;
+}
+.text313, .text323, .text343, .text353, .text363, .text373 {  
+  color: #a4752f;
+  margin-top: 0.3rem;
+}
+.text314, .text324, .text344, .text354, .text364, .text374 {  
+  margin-top: 1rem;
+  line-height: 1.3rem;
+  font-size: 1.2rem;
+}
+.text333, .text334 {
+  margin-top: 1rem;
+  line-height: 1.3rem;
+  text-align: left;
+  list-style-type: disc; /* il y a un list-style: none; dans le main et ol donne des chiffres comme puces */
+}
+
+
+
+/* Footer */
+.site-footer {
+  background: #06243a;
+  color: #dfeff6;
+  padding: 1rem;
+}
+
+ul {
+  list-style-type: none;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10rem;
+}
+
+.footer-col address,
+.footer-col a {
+  color: #cfeaf7;
+  text-decoration: none;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+.socials {
+  list-style: none;
+  margin-bottom: 1.8rem;
+  padding: 0.5rem;
+}
+
+.socials a {
+  color: #cfeaf7;
+  text-decoration: none;
+  padding: 0.5rem;
+}

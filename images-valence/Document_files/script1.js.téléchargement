@@ -1,0 +1,248 @@
+// SELECTEURS
+
+// document.querySelector("h4").style.background = "yellow"; // Sélectionne le
+// // premier élément <h4> et change son arrière-plan en jaune
+
+// const baliseHTML = document.querySelector("h4"); // Sélectionne le premier élément <h4>
+
+// console.log(baliseHTML);
+
+// baliseHTML.style.background = "yellow"; // Change l'arrière-plan du premier <h4> en jaune
+// baliseHTML.style.color = "blue"; // Change la couleur du texte du premier <h4> en bleu
+
+//-------------------------------------
+
+// MOUSE EVENTS
+// Mouse click event
+
+const questionContainer = document.querySelector(".click-event");
+console.log(questionContainer);
+
+// questionContainer.style.borderRadius = "150px";
+
+// // questionContainer.addEventListener("click", () => {
+// //   questionContainer.style.background = "red";
+// //   console.log("Click !");
+// // });
+
+// // questionContainer.addEventListener("click", () => {
+// //   questionContainer.classList.add("question-clicked"); // Ajoute la classe "question-clicked" du CSS dans la div correspondante
+// // });
+
+questionContainer.addEventListener("click", () => {
+  questionContainer.classList.toggle("question-clicked"); // Ajoute ou enlève la classe "question-clicked" du CSS dans la div correspondante
+});
+
+const btn1 = document.querySelector("#btn-1");
+const btn2 = document.getElementById("btn-2");
+console.log(btn1, btn2);
+
+const response = document.querySelector("p");
+console.log(response);
+
+btn1.addEventListener("click", () => {
+  if (btn2.classList.contains("bouton2")) return;
+
+  btn1.classList.toggle("bouton1");
+  response.classList.toggle("show-response");
+  response.style.background = "green";
+  ring(); // Fonction déclarée plus bas dans "KEYBOARD EVENTS"
+});
+
+btn2.addEventListener("click", () => {
+  if (btn1.classList.contains("bouton1")) return;
+
+  btn2.classList.toggle("bouton2");
+  response.classList.toggle("show-response");
+  response.style.background = "red";
+  ring();
+});
+
+// Mouse move event
+
+const mousemove = document.querySelector(".mousemove");
+
+window.addEventListener("mousemove", (e) => {
+  // console.log("Mouse moving !");
+  mousemove.style.left = e.pageX + "px";
+  mousemove.style.top = e.pageY + "px";
+});
+
+window.addEventListener("mousedown", () => {
+  mousemove.style.transform = "scale(2) translate(-25%, -25%)";
+  mousemove.style.borderColor = "blue";
+});
+
+window.addEventListener("mouseup", () => {
+  mousemove.style.transform = "scale(1) translate(-50%, -50%)";
+  mousemove.style.borderColor = "rgb(195, 16, 16)";
+});
+
+questionContainer.addEventListener("mouseenter", () => {
+  questionContainer.style.background = "rgba(54, 188, 90, 0.6)";
+  // questionContainer.classList.toggle("mousemoveenter");
+  // questionContainer.classList.add("mousemoveenter");
+});
+questionContainer.addEventListener("mouseleave", () => {
+  // ==> mouseleave=mouseout
+  questionContainer.style.background = "pink";
+  // questionContainer.classList.toggle("mousemoveenter");
+  // questionContainer.classList.remove("mousemoveenter");
+});
+
+response.addEventListener("mouseover", () => {
+  response.style.transform = "rotate(180deg)";
+});
+
+//-------------------------------------
+
+// KEYBOARD EVENTS
+// keypress event
+
+const keypressContainer = document.querySelector(".keypress");
+const key = document.getElementById("key");
+// const ring = () => {
+//   const audio = new Audio();
+//   audio.src = "./bip.mp3";
+//   audio.play();
+// };
+
+// const ring = (key) => {
+//   const audio = new Audio();
+//   audio.src = key + ".mp3";
+//   audio.play();
+// };
+
+const ring = (key) => {
+  const audio = new Audio(`${key}.mp3`);
+  audio.play();
+};
+
+document.addEventListener("keypress", (e) => {
+  // console.log("Une touche a été appuyée !");
+  // console.log(e);
+  // console.log(e.key);
+  // console.log(`Touche appuyée : ${e.key}`);
+  key.textContent = e.key;
+
+  if (e.key === "j") {
+    keypressContainer.style.background = "green";
+  } else if (e.key === "h") {
+    keypressContainer.style.background = "red";
+  } else {
+    keypressContainer.style.background = "pink";
+  }
+  // ring("bip");
+
+  if (e.key === "z") {
+    ring("wood");
+    alert("Vous avez appuyé sur la touche Z !");
+  } else if (e.key === "q" || e.key === "o") {
+    ring("whoosh");
+  }
+});
+
+// // chaque lettre du clavier joue un son différent :
+// const keyToSound = {
+//   a: "sound-a",
+//   b: "sound-b",
+//   c: "sound-c",
+//   d: "sound-d",
+//   etc...}
+
+//avec sound-a.mp3  sound-b.mp3 etc dans un dossier "sounds"
+
+//  puis dans l'event listener :
+// document.addEventListener("keydown", (e) => {
+//   const key = e.key.toLowerCase();
+//   const sound = keyToSound[key];
+
+//   if (sound) {
+//     ring(sound);
+//   }
+// });
+
+// et
+// const audioCache = {};
+
+// function ring(sound) {
+//   if (!audioCache[sound]) {
+//     audioCache[sound] = new Audio(`sounds/${sound}.mp3`);
+//   }
+//   audioCache[sound].currentTime = 0;
+//   audioCache[sound].play();
+// }
+
+// scroll event
+
+const nav = document.querySelector("nav");
+
+window.addEventListener("scroll", () => {
+console.log(window.scrollY);
+  if (window.scrollY > 140) {
+    nav.style.top = 0;
+  } else {
+    nav.style.top = "-50px";
+  }     
+})
+
+
+// FORM EVENTS
+
+const inputName = document.querySelector("input[type=text]");
+let pseudo = "";
+
+inputName.addEventListener("input", (e) => {
+  // console.log(e.target.value);
+  pseudo = e.target.value;
+  // console.log(pseudo);
+});
+
+
+const select = document.querySelector("select");
+let language = "";
+
+select.addEventListener("change", (e) => {
+  // console.log(e.target.value);
+  language = e.target.value;
+  // console.log(language);
+});
+
+// select.addEventListener("change", ou select.addEventListener("input",
+
+const form = document.querySelector("form");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  console.log(cgv.checked);
+  
+  if (cgv.checked) {
+    document.querySelector("form > div").innerHTML = `
+    <h3>Pseudo : ${pseudo}</h3>
+    <h4>Langage préféré : ${language}</h4>`
+  }
+  else {
+    alert("Veuillez accepter les CGV")
+  }
+  // console.log(pseudo);
+  // console.log(language);
+  // console.log("Formulaire envoyé !")
+});
+
+
+// LOAD EVENT
+
+window.addEventListener("load", () => {
+  console.log("Document chargé");
+})
+
+
+// FOREAH
+
+const boxes = document.querySelectorAll(".box")
+
+boxes.forEach((box) => {
+  boxes.addEventListener("click", (e) => {
+    console.log(e.target);
+  })
+  })

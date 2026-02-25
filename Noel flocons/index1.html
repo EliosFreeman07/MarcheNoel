@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <!-- SNOW CONTAINER -->
+<div id="snow-container"></div>
+
+<header>
+    <h1>Marché de Noël du Cheylard<br>en Ardèche</h1>
+</header>
+
+<section>
+    <h2>🎄 Bienvenue au marché de Noël 🎄</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+        Venez partager la magie de Noël au Cheylard !  
+        Au programme : stands artisanaux, produits locaux, animations pour enfants, vin chaud,
+        illuminations et ambiance féérique au cœur de l’Ardèche.
+    </p>
+
+    <img src="logo.jpg" alt="Père Noël" class="santa">
+
+</section>
+
+<section>
+    <h2>🎁 Les stands & animations</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Artisanat local</h3>
+            <p>Des artisans ardéchois vous proposent bijoux, décorations, poteries, créations textiles…</p>
+        </div>
+
+        <div class="card">
+            <h3>Gourmandises</h3>
+            <p>Chocolats, marrons chauds, spécialités ardéchoises, gâteaux traditionnels…</p>
+        </div>
+
+        <div class="card">
+            <h3>Ateliers pour enfants</h3>
+            <p>Création de décorations, maquillages, contes de Noël et rencontre avec le Père Noël.</p>
+        </div>
+
+        <div class="card">
+            <h3>Marché de producteurs</h3>
+            <p>Miels, fromages, confitures, charcuteries, produits fermiers locaux.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>📅 Informations pratiques</h2>
+    <ul style="text-align:center; list-style:none; padding:0; font-size:1.1rem;">
+        <li><strong>Date :</strong> 14–15 décembre 2025</li>
+        <li><strong>Lieu :</strong> Place Saléon Terras – Le Cheylard (07)</li>
+        <li><strong>Horaires :</strong> 10h – 20h</li>
+        <li><strong>Entrée gratuite</strong></li>
+    </ul>
+</section>
+
+<footer>
+    Marché de Noël du Cheylard – Ardèche • © 2025  
+</footer>
+
+<!-- SNOWFALL SCRIPT -->
+<script>
+    const snowContainer = document.getElementById("snow-container");
+
+    function createSnowflake() {
+        const snowflake = document.createElement("div");
+        snowflake.classList.add("snowflake");
+        snowflake.textContent = "❄";
+        snowflake.style.left = Math.random() * 100 + "vw";
+        snowflake.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        snowflake.style.fontSize = (Math.random() * 10 + 10) + "px";
+
+        snowContainer.appendChild(snowflake);
+
+        setTimeout(() => snowflake.remove(), 6000);
+    }
+
+    setInterval(createSnowflake, 150);
+</script>
+</body>
+</html>

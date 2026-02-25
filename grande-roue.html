@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Grande Roue | Village Noël Valence</title>
+    <link rel="stylesheet" href="programme-complet.css">
+     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=New+Rocker&display=swap" rel="stylesheet">
+     <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/> <!-- Pour les icônes des réseaux et la map google-->
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <img
+          src="images-valence/village-valence.png" class="logo"
+          alt="Village Noël Valence"/>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="marchedenoel.html">Marché de Noël</a></li>
+            <li class="has-submenu">
+              <a href="animations.html">Animations</a>
+                <ul class="submenu">
+                  <li><a href="programme.html" class="prog">Programme complet des animations</a></li>
+                  <li><a href="grande-roue.html" class="prog1">La Grande Roue</a></li>
+                </ul>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="menu-toggle">☰</button> <!-- pour le menu mobile -->
+
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+        <section class="bienvenue">
+            <img src="images-valence/la-grande-roue1.avif" alt="" class="imgr">
+            <h2>Le programme complet des animations du Village de Noël</h2>
+         </section> 
+
+        <section class="flex">
+            <div class="texte">
+                <p class="texte1">Du 15 novembre 2025 au 11 janvier 2026</p>
+                <p class="texte2">La grande roue de Valence</p>
+                <p class="texte3">
+                    Envolez-vous à 35 m d’altitude et contemplez la ville scintiller sous la magie de Noël.
+                    <br>Billets en vente sur place et à l'Office de Tourisme au 111 bd Bancel.
+                    <br>5€/ pers (gratuit pour les moins de 3 ans sur justificatif)
+                    <br>Les enfants doivent être accompagnés d'un adulte
+                </p>
+            </div>
+            <img src="images-valence/la-grande-roue.avif" alt="" class="img">
+        </section>
+
+        <style>
+            .flex {display: flex; margin: 3rem; position: relative;}
+            .img{ margin-left: 40rem;}
+            .texte {max-width: 480px; background: rgb(61, 50, 50); position: absolute; top:30%; left: 20%;}
+            .texte3 {color: white; padding: 2rem; line-height: 1.6;}
+            .texte1{color: white; padding: 2rem;}
+            .texte2 {color: #a4752f; font-size: 2rem;}
+        </style>
+
+        
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="horaires">
+          <h3>Horaires</h3>
+          <ul>
+            <li>Le vendredi 28 novembre de 18h à 21h</li>
+            <li>Du dimanche au jeudi de 11 h à 19 h</li>
+            <li>Vendredi et samedi de 11 h à 21 h</li>
+            <li>Le mercredidi 24 décembre de 11 h à 17 h</li>
+            <li>Le dimanche 25 décembre de 11 h à 17 h</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Valence Romans Tourisme</h4>
+          <address>
+            11 boulevard Bancel<br />
+            26000 Valence, France<br />
+            Tel : 04 75 44 90 40<br />
+            <a href="mailto:infovalence@valenceromanstourisme.com">infovalence@valenceromanstourisme.com</a>
+          </address>
+        </div>
+
+        <div class="reseaux">
+          <div>
+            <h4>Suivez-nous :</h4>
+            <div class="socials">
+              <a href="#" aria-label="Facebook">
+                <span class="fa-brands fa-facebook-f" aria-hidden="true"></span>
+              </a>
+
+              <a href="#" aria-label="Instagram">
+                <span class="fa-brands fa-instagram" aria-hidden="true"></span>
+              </a>
+
+              <a href="#" aria-label="X (Twitter)">
+                <span class="fa-brands fa-x-twitter" aria-hidden="true"></span>
+              </a>
+
+              <a href="#" aria-label="LinkedIn">
+                <span class="fa-brands fa-linkedin-in" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p>© Village Noël Valence — Tous droits réservés</p>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+
+<!-- Scroll event -->
+
+    <script>
+
+    const imgr = document.querySelector(".imgr");
+    const scroll = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+    const scroll = window.scrollY;
+    imgr.style.transform = `translateY(${scroll * 0.5}px)`;
+    })
+
+    </script>

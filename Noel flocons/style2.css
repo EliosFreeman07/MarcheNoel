@@ -1,0 +1,162 @@
+body, h1, h2, h3, p { margin: 0; padding: 0; }
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(#14375B, #0A1A30);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* HEADER ------------------------------------------------------------------ */
+header {
+    text-align: center;
+    padding: 50px 20px 70px;
+    position: relative;
+}
+
+header h1 {
+    font-size: 3rem;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff0000; }
+    to   { text-shadow: 0 0 25px #ff5555; }
+}
+
+/* Père Noël clignotant */
+.santa {
+    font-size: 4rem;
+    margin-top: 20px;
+    animation: blinkSanta 1s infinite;
+}
+
+img{
+    width: 150px;
+    height: 120px;
+    border-radius: 50%;
+}
+
+@keyframes blinkSanta {
+    0% { opacity: 1; }
+    50% { opacity: .4; }
+    100% { opacity: 1; }
+}
+
+/* SECTION PRINCIPALE ---------------------------------------------------- */
+section {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    animation: fadeIn 2s;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    animation: fadeIn 3s;
+}
+
+@keyframes fadeIn {
+    0%   { opacity: 0; transform: translateX(0px); }
+    50% { opacity: 1; transform: translateX(60px); }
+    100% { opacity: 1; transform: translateX(0px); }
+}
+
+/* IMAGES placeholder ------------------------------------------------------ */
+.placeholder-img {
+    width: 100%;
+    max-width: 600px;
+    height: 350px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 20px 20px 20px rgba(255, 255, 255, 0.3);
+}
+
+.placeholder-img:hover {
+    animation: scaleUp 3s ease-in-out infinite alternate;
+}
+
+@keyframes scaleUp {
+    0%   { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+/* FOOTER ------------------------------------------------------------------- */
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 0.9rem;
+    opacity: .7;
+}
+
+/* SNOWFALL ------------------------------------------------------ */
+
+.snowflakes {
+    position: fixed; /* Positionne le conteneur de flocons de neige de manière fixe par rapport
+                     à la fenêtre */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* sert à désactiver toute interaction de la souris (ou du pointeur) avec un élément. */
+    overflow: hidden; /* Empêche les flocons de neige de dépasser les limites de l'écran */
+    z-index: 9999; /* Assure que les flocons de neige restent au-dessus de tous les autres éléments */
+}
+
+.snowflake {
+    position: absolute; /* Positionne chaque flocon de neige de manière absolue par rapport au conteneur */
+    top: -10px;
+    color: white;
+    font-size: 1.4rem;
+    animation-name: fall, sway; /* Applique deux animations : une pour la chute verticale 
+                                et une pour le mouvement horizontal */
+    animation-duration: 10s, 3s;
+    animation-iteration-count: infinite; /* Les animations se répètent indéfiniment */
+    animation-timing-function: linear, ease-in-out; /* La chute est linéaire, le mouvement horizontal
+                                                     est fluide */
+}
+
+/* Animation verticale */
+@keyframes fall {
+    0%   { top: -10%; }
+    100% { top: 110%; }
+}
+
+/* Animation horizontale */
+@keyframes sway {
+    0%   { transform: translateX(0px); }
+    50%  { transform: translateX(40px); }
+    100% { transform: translateX(0px); }
+}
+
+/* Variations pour rendre la neige naturelle */
+.snowflake:nth-child(1)  { left: 10%; animation-delay: 0s, 0s; } /* left: 10% 👉 Positionne l’élément à 
+10% depuis la gauche de son conteneur en lien avec position=absolute*/
+/* animation-delay: 0s, 0s; 👉 Il y a plusieurs animations appliquées au même élément. */
+/* fall démarre après 0s 
+sway démarre aussi après 0s
+➡️ Chaque valeur correspond à une animation, dans le même ordre. */
+.snowflake:nth-child(2)  { left: 20%; animation-delay: 2s, 1s; font-size: 1rem; }
+.snowflake:nth-child(3)  { left: 30%; animation-delay: 4s, 2s; font-size: 1.8rem; }
+.snowflake:nth-child(4)  { left: 40%; animation-delay: 1s, 1s; }
+.snowflake:nth-child(5)  { left: 50%; animation-delay: 3s, 3s; font-size: 1.2rem; }
+.snowflake:nth-child(6)  { left: 60%; animation-delay: 5s, 2s; }
+.snowflake:nth-child(7)  { left: 70%; animation-delay: 1s, 1s; font-size: 2rem; }
+.snowflake:nth-child(8)  { left: 80%; animation-delay: 6s, 2s; }
+.snowflake:nth-child(9)  { left: 90%; animation-delay: 2s, 0s; font-size: 1.3rem; }
+.snowflake:nth-child(10) { left: 95%; animation-delay: 4s, 1s; }
+.snowflake:nth-child(11)  { left: 20%; animation-delay: 3s, 0s; }
+.snowflake:nth-child(12)  { left: 40%; animation-delay: 7s, 4s; font-size: 1rem; }
+.snowflake:nth-child(13)  { left: 50%; animation-delay: 4s, 2s; font-size: 1.8rem; }
+.snowflake:nth-child(14)  { left: 70%; animation-delay: 3s, 1s; }
+.snowflake:nth-child(15)  { left: 90%; animation-delay: 3s, 3s; font-size: 1.2rem; }
+.snowflake:nth-child(16)  { left: 100%; animation-delay: 5s, 2s; }
