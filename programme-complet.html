@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animations | Village Noël Valence</title>
+    <title>Programme | Village Noël Valence</title>
     <link rel="stylesheet" href="programme-complet.css">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=New+Rocker&display=swap" rel="stylesheet">
     <link
@@ -41,9 +41,9 @@
 
     <!-- MAIN -->
     <main>
-
+ 
       <section class="bienvenue">
-        <img src="images-valence/programme-complet.avif" alt="" class="imgr">
+        <img src="images-valence/programme-complet.avif" alt="Marché de Noël" class="imgr">
         <h2>Le programme complet des animations du Village de Noël</h2>
       </section> 
 
@@ -73,7 +73,7 @@
       </section>
 
       <section class="img-pro">
-        <img src="images-valence/Programme village de Noel 2025.avif" alt="">
+        <img src="images-valence/Programme village de Noel 2025.avif" alt="Programme">
       </section>
 
       <section class="text2">
@@ -93,7 +93,7 @@
 
       <section class="flex3">
         <div class="flex31">
-          <img src="images-valence/activites-montagne.avif" alt="">
+          <img src="images-valence/activites-montagne.avif" alt="Tir à la carabine du biathlon" class="anim left">
           <div class="text31">
             <p class="text311">Du samedi 29 au dimanche 30 Novembre</p>
             <p class="text312">Découverte des activités de montagne</p>
@@ -143,11 +143,11 @@
               Partez à la rencontre du Dévoluy, ses stations et son esprit montagnard féérique.
             </p>
           </div>
-          <img src="images-valence/devoluy.avif" alt="">
+          <img src="images-valence/devoluy.avif" alt="Stand Dévoluy" class="anim right">
         </div>
 
         <div class="flex33">
-          <img src="images-valence/soiree-feerie.avif" alt="">
+          <img src="images-valence/soiree-feerie.avif" alt="Feu d'artifice au-dessus du marché de Noël" class="anim left">
           <div class="text33">
             <p class="text331">Samedi 6 Décembre à partir de 18h30</p>
             <p class="text332">Grande soirée des Féeries</p>
@@ -223,11 +223,11 @@
               Le Père Noël vous attend, tout de rouge vêtu, pour écouter vos vœux les plus chers…
             </p>
           </div>
-          <img src="images-valence/pere noel.avif" alt="">
+          <img src="images-valence/pere noel.avif" alt="Stand avec le Père Noël" class="anim right">
         </div>
 
         <div class="flex35">
-          <img src="images-valence/caleche.avif" alt="">
+          <img src="images-valence/caleche.avif" alt="Calèche dans une rue de Valence" class="anim left">
           <div class="text35">
             <p class="text351">Dimanche 14, mercredi 17, samedi 20, dimanche 21, lundi 22, mardi 23 Décembre</p>
             <p class="text352">Balades en calèche</p>
@@ -252,7 +252,7 @@
                 Dans un tourbillon de joie des échassières féeriques font danser leurs bulles au son de la musique !
               </p>
             </div>
-            <img src="images-valence/bulles-heureuses.avif" alt="">
+            <img src="images-valence/bulles-heureuses.avif" alt="Echassière faisant de grosses bulles" class="anim right">
           </div>
 
         <div>
@@ -260,7 +260,7 @@
         </div>
 
         <div class="flex37">
-          <img src="images-valence/mascottes.avif" alt="">
+          <img src="images-valence/mascottes.avif" alt="Mickey & Minnie" class="anim left">
           <div class="text37">
             <p class="text371">Mercredi 24 décembre</p>
             <p class="text372">Les mercredis mascottes - Mickey & Minnie </p>
@@ -353,4 +353,21 @@
     imgr.style.transform = `translateY(${scroll * 0.5}px)`;
     })
 
+  const elements = document.querySelectorAll('.anim');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      console.log(entry.target, "isIntersecting:", entry.isIntersecting);
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');  // déclenche l'animation CSS
+        observer.unobserve(entry.target);       // on n'observe plus cet élément
+      }
+    });
+  }, { threshold: 0 }); // déclenche dès qu'une partie est visible
+
+  elements.forEach(el => observer.observe(el));
+
     </script>
+    
+</body>
+</html>
